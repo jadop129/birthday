@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>June Princess Birthday</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --midnight: #111b2d;
+      --night-2: #203652;
+      --rose: #f15f75;
+      --coral: #ff9f72;
+      --teal: #179b9f;
+      --mint: #d7f4e6;
+      --gold: #f7cb62;
+      --paper: #fffaf5;
+      --cream: #fff1e4;
+      --line: rgba(23, 32, 51, 0.14);
+      --white-line: rgba(255, 250, 245, 0.22);
+      --shadow: 0 22px 55px rgba(17, 27, 45, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .story-page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      align-items: center;
+      overflow: hidden;
+      scroll-snap-align: start;
+      padding: 72px 16px 86px;
+    }
+
+    .story-page::before {
+      content: attr(data-page);
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 1;
+      color: rgba(255, 250, 245, 0.42);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .page-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .page-kicker::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      color: #fffaf5;
+      font-size: clamp(2.44rem, 13.4vw, 5rem);
+      line-height: 1.01;
+      text-wrap: balance;
+    }
+
+    h2 {
+      color: var(--ink);
+      font-size: clamp(2.05rem, 9.5vw, 3.6rem);
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.72;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin-top: 18px;
+      font-size: clamp(1rem, 4.2vw, 1.16rem);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 20px;
+      color: var(--midnight);
+      background: var(--gold);
+      box-shadow: 0 15px 34px rgba(0, 0, 0, 0.22);
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      background: #ffe08e;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.26);
+    }
+
+    .button.secondary {
+      color: #fffaf5;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: none;
+    }
+
+    .button.dark {
+      color: #fffaf5;
+      background: var(--midnight);
+      box-shadow: 0 14px 30px rgba(17, 27, 45, 0.2);
+    }
+
+    .top-mark {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: inline-flex;
+      max-width: calc(100vw - 92px);
+      align-items: center;
+      gap: 9px;
+      color: #fffaf5;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(17, 27, 45, 0.5);
+    }
+
+    .top-mark span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-mark-icon {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .top-mark-icon::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      background: var(--gold);
+      clip-path: polygon(50% 0, 65% 34%, 100% 38%, 74% 62%, 82% 100%, 50% 78%, 18% 100%, 26% 62%, 0 38%, 35% 34%);
+    }
+
+    .page-dots {
+      position: fixed;
+      right: 12px;
+      bottom: 14px;
+      left: 12px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 8px;
+      background: rgba(17, 27, 45, 0.46);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(17, 27, 45, 0.24);
+    }
+
+    .page-dots a {
+      display: block;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 250, 245, 0.42);
+      outline-offset: 4px;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .page-dots a.is-active {
+      background: var(--gold);
+      transform: scaleY(1.55);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .hero {
+      color: #fffaf5;
+      background:
+        linear-gradient(180deg, rgba(10, 17, 31, 0.68), rgba(10, 17, 31, 0.4) 40%, rgba(10, 17, 31, 0.9)),
+        url("assets/june-princess-hero.png") 56% center / cover no-repeat;
+    }
+
+    .hero::after,
+    .finale::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 26%;
+      background: linear-gradient(0deg, rgba(17, 27, 45, 0.66), rgba(17, 27, 45, 0));
+      pointer-events: none;
+    }
+
+    .hero .lead {
+      color: rgba(255, 250, 245, 0.9);
+    }
+
+    .countdown-page {
+      background:
+        linear-gradient(180deg, #fffaf5, #fff0e6 54%, #eefaf5);
+    }
+
+    .countdown-panel {
+      margin-top: 28px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .time-card {
+      min-height: 132px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 14px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 16px 34px rgba(241, 95, 117, 0.12);
+      text-align: center;
+    }
+
+    .time-card strong {
+      display: block;
+      color: var(--rose);
+      font-size: clamp(2.2rem, 12vw, 3.5rem);
+      line-height: 1;
+    }
+
+    .time-card span {
+      display: block;
+      margin-top: 10px;
+      color: rgba(23, 32, 51, 0.66);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .status-line {
+      margin-top: 18px;
+      color: rgba(23, 32, 51, 0.7);
+      font-weight: 700;
+    }
+
+    .memory {
+      color: #fffaf5;
+      background:
+        linear-gradient(120deg, rgba(17, 27, 45, 0.92), rgba(32, 54, 82, 0.76)),
+        url("assets/june-princess-hero.png") center / cover no-repeat;
+    }
+
+    .memory h2,
+    .memory .lead {
+      color: #fffaf5;
+    }
+
+    .memory-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .memory-line {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--white-line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+    }
+
+    .memory-line b {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--midnight);
+      background: var(--mint);
+    }
+
+    .memory-line p {
+      color: rgba(255, 250, 245, 0.86);
+    }
+
+    .reasons {
+      background:
+        radial-gradient(circle at 95% 8%, rgba(247, 203, 98, 0.2), transparent 18rem),
+        linear-gradient(180deg, #fffaf5, #fff2ee);
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .reason-card {
+      min-height: 154px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 16px 34px rgba(17, 27, 45, 0.08);
+    }
+
+    .reason-card .number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--midnight);
+      background: var(--mint);
+      font-weight: 900;
+    }
+
+    .reason-card h3 {
+      margin: 16px 0 8px;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .reason-card p {
+      color: rgba(23, 32, 51, 0.68);
+    }
+
+    .letter-page {
+      color: #fffaf5;
+      background:
+        linear-gradient(160deg, rgba(17, 27, 45, 0.94), rgba(241, 95, 117, 0.5)),
+        url("assets/june-princess-hero.png") 62% center / cover no-repeat;
+    }
+
+    .letter-page h2 {
+      color: #fff4d8;
+    }
+
+    .letter-page .lead {
+      color: rgba(255, 250, 245, 0.86);
+    }
+
+    .letter-box {
+      display: grid;
+      grid-template-rows: 0fr;
+      margin-top: 20px;
+      transition: grid-template-rows 460ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .letter-box.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .letter-box > div {
+      overflow: hidden;
+    }
+
+    .letter-note {
+      border-left: 3px solid var(--gold);
+      padding: 4px 0 4px 18px;
+    }
+
+    .letter-note p {
+      color: rgba(255, 250, 245, 0.88);
+    }
+
+    .finale {
+      color: #fffaf5;
+      background:
+        linear-gradient(180deg, rgba(17, 27, 45, 0.84), rgba(23, 155, 159, 0.58)),
+        url("assets/june-princess-hero.png") center / cover no-repeat;
+    }
+
+    .finale h2 {
+      color: #fff4d8;
+    }
+
+    .finale .lead {
+      color: rgba(255, 250, 245, 0.88);
+    }
+
+    .surprise-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      margin-top: 20px;
+      transition: grid-template-rows 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .surprise-panel.is-open,
+    body.is-birthday .surprise-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .surprise-panel > div {
+      overflow: hidden;
+    }
+
+    .surprise-note {
+      padding: 18px;
+      border: 1px solid var(--white-line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .surprise-note p {
+      color: rgba(255, 250, 245, 0.9);
+    }
+
+    .birthday-only {
+      display: none;
+    }
+
+    body.is-birthday .before-birthday {
+      display: none;
+    }
+
+    body.is-birthday .birthday-only {
+      display: inline;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -24px;
+      width: 10px;
+      height: 18px;
+      border-radius: 3px;
+      animation: fall 1300ms ease-out forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px) scale(0.98);
+      filter: blur(10px);
+      transition:
+        opacity 760ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 760ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .hero .reveal {
+      animation: heroRise 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 112vh, 0) rotate(760deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100svh;
+    }
+
+    .password-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(241, 95, 117, 0.22), transparent 46%),
+        radial-gradient(circle at 84% 78%, rgba(23, 155, 159, 0.2), transparent 50%),
+        linear-gradient(160deg, #0c1422, #172033 58%, #111b2d);
+      transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1), filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .password-gate.is-unlocked {
+      opacity: 0;
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .gate-sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.7;
+      animation: twinkle 2600ms ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 0.85; transform: scale(1.15); }
+    }
+
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 380px;
+      padding: 36px 28px;
+      border: 1px solid var(--white-line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: gateRise 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes gateRise {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gate-icon {
+      display: inline-grid;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 16px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 50%;
+      background: rgba(247, 203, 98, 0.14);
+    }
+
+    .gate-icon::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: var(--gold);
+      clip-path: polygon(50% 0, 65% 34%, 100% 38%, 74% 62%, 82% 100%, 50% 78%, 18% 100%, 26% 62%, 0 38%, 35% 34%);
+    }
+
+    .gate-card h2 {
+      color: #fffaf5;
+      font-size: clamp(1.5rem, 6vw, 1.9rem);
+    }
+
+    .gate-card .lead {
+      max-width: none;
+      margin-top: 10px;
+      color: rgba(255, 250, 245, 0.78);
+      font-size: 0.96rem;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .gate-form input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 0 16px;
+      color: #fffaf5;
+      background: rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.04em;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+    }
+
+    .gate-form input::placeholder {
+      color: rgba(255, 250, 245, 0.45);
+    }
+
+    .gate-form input:focus-visible {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(247, 203, 98, 0.18);
+    }
+
+    .gate-card.is-shaking .gate-form input {
+      animation: gateShake 420ms ease;
+      border-color: var(--rose);
+    }
+
+    @keyframes gateShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .gate-error {
+      min-height: 18px;
+      margin: 12px 0 0;
+      color: var(--rose);
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .gate-error.is-visible {
+      opacity: 1;
+    }
+
+    .countdown-only-view {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(241, 95, 117, 0.14), transparent 48%),
+        radial-gradient(circle at 84% 80%, rgba(23, 155, 159, 0.16), transparent 50%),
+        linear-gradient(180deg, #fffaf5, #fff0e6 54%, #eefaf5);
+      text-align: center;
+    }
+
+    .countdown-only-view.is-active {
+      display: grid;
+    }
+
+    .countdown-only-inner {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .countdown-only-inner .page-kicker {
+      justify-content: center;
+      color: var(--rose);
+    }
+
+    .countdown-only-inner h2 {
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+
+    .countdown-only-inner .lead {
+      margin-inline: auto;
+    }
+
+    .countdown-only-inner .countdown-grid {
+      margin-top: 26px;
+    }
+
+    .photo-frame {
+      width: min(260px, 70vw);
+      margin: 0 auto 28px;
+      padding: 16px 16px 46px;
+      background: #fffaf5;
+      border-radius: 4px;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.35);
+      transform: rotate(-3deg);
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 2px;
+      object-fit: cover;
+      background: linear-gradient(160deg, #f1f0ec, #ddd);
+    }
+
+    .photo-caption {
+      display: block;
+      margin-top: 14px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (min-width: 760px) {
+      .story-page {
+        padding: 88px 32px;
+      }
+
+      .hero {
+        min-height: 88vh;
+        background:
+          linear-gradient(90deg, rgba(10, 17, 31, 0.82), rgba(10, 17, 31, 0.34) 52%, rgba(10, 17, 31, 0.24)),
+          url("assets/june-princess-hero.png") center / cover no-repeat;
+      }
+
+      .top-mark {
+        top: 20px;
+        left: 24px;
+        font-size: 0.86rem;
+      }
+
+      .page-dots {
+        right: 20px;
+        bottom: 20px;
+        left: auto;
+        width: 190px;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .memory-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .reason-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .reason-card {
+        min-height: 186px;
+        padding: 24px;
+      }
+
+      .button-row .button {
+        width: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .button-row,
+      .button {
+        width: 100%;
+      }
+
+      .story-page::before {
+        top: 24px;
+        right: 16px;
+      }
+
+      .hero .page-inner {
+        align-self: end;
+      }
+
+      .page-kicker {
+        font-size: 0.72rem;
+      }
+
+      .page-kicker::before {
+        width: 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-snap-type: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+  <div class="password-gate" id="passwordGate">
+    <span class="gate-sparkle" style="top:14%; left:18%; animation-delay:0ms;" aria-hidden="true"></span>
+    <span class="gate-sparkle" style="top:24%; left:78%; animation-delay:600ms;" aria-hidden="true"></span>
+    <span class="gate-sparkle" style="top:72%; left:12%; animation-delay:1200ms;" aria-hidden="true"></span>
+    <span class="gate-sparkle" style="top:80%; left:82%; animation-delay:300ms;" aria-hidden="true"></span>
+    <span class="gate-sparkle" style="top:48%; left:90%; animation-delay:900ms;" aria-hidden="true"></span>
+    <div class="gate-card" id="gateCard">
+      <span class="gate-icon" aria-hidden="true"></span>
+      <h2>For Your Eyes Only</h2>
+      <p class="lead">Enter the password to open her little world.</p>
+      <form class="gate-form" id="gateForm" autocomplete="off">
+        <input type="password" id="gateInput" inputmode="text" placeholder="Enter password" aria-label="Password" />
+        <button class="button" type="submit">Unlock</button>
+      </form>
+      <p class="gate-error" id="gateError" role="alert" aria-live="assertive">That's not quite it. Try again.</p>
+    </div>
+  </div>
+
+  <div class="countdown-only-view" id="countdownOnlyView" aria-hidden="true">
+    <div class="countdown-only-inner reveal is-visible">
+      <p class="page-kicker">Almost there</p>
+      <h2>Your surprise is waiting</h2>
+      <p class="lead">Come back the moment this reaches zero, and everything will open on its own.</p>
+      <div class="countdown-grid" aria-live="polite">
+        <div class="time-card">
+          <strong id="lockDays">00</strong>
+          <span>Days</span>
+        </div>
+        <div class="time-card">
+          <strong id="lockHours">00</strong>
+          <span>Hours</span>
+        </div>
+        <div class="time-card">
+          <strong id="lockMinutes">00</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="time-card">
+          <strong id="lockSeconds">00</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="top-mark" href="#page-1" aria-label="Back to the first page">
+    <span class="top-mark-icon" aria-hidden="true"></span>
+    <span>June Princess</span>
+  </a>
+
+  <nav class="page-dots" aria-label="Birthday pages">
+    <a href="#page-1" class="is-active"><span class="sr-only">Page 1</span></a>
+    <a href="#page-2"><span class="sr-only">Page 2</span></a>
+    <a href="#page-3"><span class="sr-only">Page 3</span></a>
+    <a href="#page-4"><span class="sr-only">Page 4</span></a>
+    <a href="#page-5"><span class="sr-only">Page 5</span></a>
+    <a href="#page-6"><span class="sr-only">Page 6</span></a>
+  </nav>
+
+  <main id="mainContent" aria-hidden="true">
+    <section class="story-page hero" id="page-1" data-page="01">
+      <div class="page-inner reveal">
+        <p class="page-kicker">Birthday story</p>
+        <h1>Happy Birthday, June Princess</h1>
+        <p class="lead">
+          A little world made just for her, with a countdown, memories, reasons, a letter, and a final birthday surprise.
+        </p>
+        <div class="button-row">
+          <a class="button" href="#page-2">Start Her Story</a>
+          <button class="button secondary" type="button" id="celebrateButton">Confetti</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page countdown-page" id="page-2" data-page="02">
+      <div class="page-inner">
+        <div class="reveal">
+          <p class="page-kicker">The last wait</p>
+          <h2>
+            <span class="before-birthday">June 29 is getting closer</span>
+            <span class="birthday-only">It is her birthday now</span>
+          </h2>
+          <p class="lead">
+            <span class="before-birthday">Every number is one step closer to the day she deserves.</span>
+            <span class="birthday-only">The countdown finished, so the page turns into celebration mode.</span>
+          </p>
+        </div>
+
+        <div class="countdown-panel">
+          <div class="countdown-grid" aria-live="polite">
+            <div class="time-card reveal" style="--reveal-delay: 40ms">
+              <strong id="days">00</strong>
+              <span>Days</span>
+            </div>
+            <div class="time-card reveal" style="--reveal-delay: 100ms">
+              <strong id="hours">00</strong>
+              <span>Hours</span>
+            </div>
+            <div class="time-card reveal" style="--reveal-delay: 160ms">
+              <strong id="minutes">00</strong>
+              <span>Minutes</span>
+            </div>
+            <div class="time-card reveal" style="--reveal-delay: 220ms">
+              <strong id="seconds">00</strong>
+              <span>Seconds</span>
+            </div>
+          </div>
+          <p class="status-line reveal" id="birthdayStatus" style="--reveal-delay: 280ms">
+            The final page unlocks when the countdown reaches zero.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page memory" id="page-3" data-page="03">
+      <div class="page-inner">
+        <div class="reveal">
+          <p class="page-kicker">Little universe</p>
+          <h2>A few moments that feel like home</h2>
+          <p class="lead">Small memories can carry the biggest kind of love.</p>
+        </div>
+
+        <!-- MESSAGE 1: photo caption -->
+        <div class="photo-frame reveal" style="--reveal-delay: 20ms">
+          <img src="assets//mm.jpeg" alt="A favorite photo of her" loading="lazy" />
+          <span class="photo-caption">One of my favorite moments with you</span>
+        </div>
+        <!-- MESSAGE 1 END -->
+
+        <div class="memory-list">
+          <!-- MESSAGE 2 -->
+          <div class="memory-line reveal" style="--reveal-delay: 60ms">
+            <b>1</b>
+            <p>Even with the distance between us, thinking of you is the easiest way to make my day instantly brighter</p>
+          </div>
+          <!-- MESSAGE 2 END -->
+
+          <!-- MESSAGE 3 -->
+          <div class="memory-line reveal" style="--reveal-delay: 140ms">
+            <b>2</b>
+            <p>Seeing your smile on my screen is my absolute favorite part of the day; it makes every mile disappear.</p>
+          </div>
+          <!-- MESSAGE 3 END -->
+
+          <!-- MESSAGE 4 -->
+          <div class="memory-line reveal" style="--reveal-delay: 220ms">
+            <b>3</b>
+            <p>Every video call and countdown until we meet becomes a memory I’m going to hold onto forever.</p>
+          </div>
+          <!-- MESSAGE 4 END -->
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page reasons" id="page-4" data-page="04">
+      <div class="page-inner">
+        <div class="reveal">
+          <p class="page-kicker">Six reasons</p>
+          <h2>Six little things I love about her</h2>
+          <p class="lead"></p>
+        </div>
+
+        <div class="reason-grid">
+          <!-- MESSAGE 5 -->
+          <article class="reason-card reveal" style="--reveal-delay: 40ms">
+            <span class="number">1</span>
+            <h3>That Look</h3>
+            <p>The sweet look she gives the camera when we're talking on video.</p>
+          </article>
+          <!-- MESSAGE 5 END -->
+
+          <!-- MESSAGE 6 -->
+          <article class="reason-card reveal" style="--reveal-delay: 100ms">
+            <span class="number">2</span>
+            <h3>Her Energy</h3>
+            <p>She brings so much life, light, and happiness into my world.</p>
+          </article>
+          <!-- MESSAGE 6 END -->
+
+          <!-- MESSAGE 7 -->
+          <article class="reason-card reveal" style="--reveal-delay: 160ms">
+            <span class="number">3</span>
+            <h3>Her laugh</h3>
+            <p>A favorite sound that makes everything feel lighter.</p>
+          </article>
+          <!-- MESSAGE 7 END -->
+
+          <!-- MESSAGE 8 -->
+          <article class="reason-card reveal" style="--reveal-delay: 220ms">
+            <span class="number">4</span>
+            <h3>Her Comfort</h3>
+            <p>How easy it is to talk to her about absolutely anything.</p>
+          </article>
+          <!-- MESSAGE 8 END -->
+
+          <!-- MESSAGE 9 -->
+          <article class="reason-card reveal" style="--reveal-delay: 280ms">
+            <span class="number">5</span>
+            <h3>My Favorite Person</h3>
+            <p>The simple fact that she is my home, no matter where we are.</p>
+          </article>
+          <!-- MESSAGE 9 END -->
+
+          <!-- MESSAGE 10 -->
+          <article class="reason-card reveal" style="--reveal-delay: 340ms">
+            <span class="number">6</span>
+            <h3>Her lips</h3>
+            <p>Bi chiloneee bi mawtoune yo2brne chfefik ana</p>
+          </article>
+          <!-- MESSAGE 10 END -->
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page letter-page" id="page-5" data-page="05">
+      <div class="page-inner">
+        <div class="reveal">
+          <p class="page-kicker">For her heart</p>
+          <h2>A letter only for June Princess</h2>
+          <p class="lead">The letter opens like a hidden part of the page, so it feels more personal.</p>
+          <div class="button-row">
+            <button class="button" type="button" id="letterButton" aria-expanded="false">Open Her Letter</button>
+          </div>
+        </div>
+
+        <div class="letter-box" id="letterBox">
+          <div>
+            <div class="letter-note">
+              <!-- MESSAGE 11: the love letter -->
+              <p>
+                My June Princess,
+
+Happy birthday to the girl who holds my whole heart. Even with the distance between us, u have this incredible way of making me feel so close to u every single day. Waking up to u texts and seeing u smile on my screen is the absolute best part of my world. I am so incredibly grateful for u kindness, u beautiful laugh, and the piece of home u give me no matter how many miles separate us. I hope today brings u as much happiness as u bring into my life. I love u, today and always.
+              </p>
+              <!-- MESSAGE 11 END -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-page finale" id="page-6" data-page="06">
+      <div class="page-inner">
+        <div class="reveal">
+          <p class="page-kicker">Final surprise</p>
+          <h2 id="finaleTitle">
+            <span class="before-birthday">One last surprise is waiting</span>
+            <span class="birthday-only">It is your day, June Princess</span>
+          </h2>
+          <p class="lead" id="finaleLead">
+            <span class="before-birthday">When the countdown finishes, this page automatically changes into birthday mode.</span>
+            <span class="birthday-only">The waiting is over. Today is for her joy, her smile, and all the love she deserves.</span>
+          </p>
+          <div class="button-row">
+            <button class="button" type="button" id="surpriseButton">Open Final Surprise</button>
+          </div>
+        </div>
+
+        <div class="surprise-panel" id="surprisePanel">
+          <div>
+            <div class="surprise-note">
+              <p class="before-birthday">
+                This is the quiet final page for now. On her birthday, it opens automatically with confetti.
+              </p>
+              <p class="birthday-only">
+                The countdown is finally over, and today is officially all about u, my June Princess! Happy birthday to the girl who holds my entire heart and completely changed my world. I know navigating the distance between us takes a lot of patience, but honestly, the way u make me feel so loved, safe, and happy every single day makes every single mile disappear. Waking up to u morning messages and seeing u beautiful smile on my screen is the absolute best part of my life, and I wouldn't trade our late-night talks for anything. May this new year of u life bring u endless peaceful mornings, loud laughs that make u face hurt, amazing surprises, and the kind of deep joy that stays with u always. Thank u for being my comfort, my constant happiness, and my absolute favorite person. I hope u special day is just as bright, warm, and unforgettable as u r to me. I love u, today and always.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script>
+    const birthdayDate = new Date("2026-06-29T00:00:00+03:00");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function normalizeEntry(value) {
+      return value.trim().toLowerCase().replace(/[.\-\s]/g, "/").replace(/\/+/g, "/");
+    }
+
+    function isHerPassword(value) {
+      const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (!match) {
+        return false;
+      }
+      const day = parseInt(match[1], 10);
+      const month = parseInt(match[2], 10);
+      const year = match[3].length === 4 ? match[3].slice(2) : match[3];
+      return day === 4 && month === 8 && year === "25";
+    }
+
+    function getPasswordType(rawValue) {
+      const value = normalizeEntry(rawValue);
+      if (value === "jadop12") {
+        return "admin";
+      }
+      if (isHerPassword(value)) {
+        return "her";
+      }
+      return null;
+    }
+
+    let lockMode = "locked"; // "locked" | "countdown-only" | "open"
+
+    function revealFullSite(playConfetti) {
+      const gate = document.querySelector("#passwordGate");
+      const lockView = document.querySelector("#countdownOnlyView");
+      const main = document.querySelector("#mainContent");
+
+      lockMode = "open";
+      gate.classList.add("is-unlocked");
+      lockView.classList.remove("is-active");
+      lockView.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-locked");
+      main.removeAttribute("aria-hidden");
+
+      window.setTimeout(() => {
+        gate.style.display = "none";
+        if (playConfetti) {
+          burstConfetti(70);
+        }
+      }, 560);
+    }
+
+    function enterCountdownOnlyMode() {
+      const gate = document.querySelector("#passwordGate");
+      const lockView = document.querySelector("#countdownOnlyView");
+
+      lockMode = "countdown-only";
+      gate.classList.add("is-unlocked");
+      lockView.classList.add("is-active");
+      lockView.removeAttribute("aria-hidden");
+
+      window.setTimeout(() => {
+        gate.style.display = "none";
+      }, 560);
+    }
+
+    function setupPasswordGate() {
+      const gateCard = document.querySelector("#gateCard");
+      const gateForm = document.querySelector("#gateForm");
+      const gateInput = document.querySelector("#gateInput");
+      const gateError = document.querySelector("#gateError");
+
+      gateForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const type = getPasswordType(gateInput.value);
+
+        if (type === "admin") {
+          revealFullSite(true);
+          return;
+        }
+
+        if (type === "her") {
+          const alreadyArrived = birthdayDate.getTime() - Date.now() <= 0;
+          if (alreadyArrived) {
+            revealFullSite(true);
+          } else {
+            enterCountdownOnlyMode();
+          }
+          return;
+        }
+
+        gateError.classList.add("is-visible");
+        gateCard.classList.remove("is-shaking");
+        window.requestAnimationFrame(() => gateCard.classList.add("is-shaking"));
+        gateInput.value = "";
+        gateInput.focus();
+        window.setTimeout(() => gateCard.classList.remove("is-shaking"), 440);
+      });
+    }
+    const countdownParts = {
+      days: document.querySelector("#days"),
+      hours: document.querySelector("#hours"),
+      minutes: document.querySelector("#minutes"),
+      seconds: document.querySelector("#seconds")
+    };
+    const lockCountdownParts = {
+      days: document.querySelector("#lockDays"),
+      hours: document.querySelector("#lockHours"),
+      minutes: document.querySelector("#lockMinutes"),
+      seconds: document.querySelector("#lockSeconds")
+    };
+    const birthdayStatus = document.querySelector("#birthdayStatus");
+    const surprisePanel = document.querySelector("#surprisePanel");
+    const surpriseButton = document.querySelector("#surpriseButton");
+    const dots = document.querySelectorAll(".page-dots a");
+    const pages = document.querySelectorAll(".story-page");
+    let birthdayModeStarted = false;
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const distance = birthdayDate.getTime() - Date.now();
+
+      if (distance <= 0) {
+        countdownParts.days.textContent = "00";
+        countdownParts.hours.textContent = "00";
+        countdownParts.minutes.textContent = "00";
+        countdownParts.seconds.textContent = "00";
+        lockCountdownParts.days.textContent = "00";
+        lockCountdownParts.hours.textContent = "00";
+        lockCountdownParts.minutes.textContent = "00";
+        lockCountdownParts.seconds.textContent = "00";
+
+        if (lockMode === "countdown-only") {
+          revealFullSite(false);
+        }
+
+        startBirthdayMode();
+        return;
+      }
+
+      const totalSeconds = Math.floor(distance / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownParts.days.textContent = pad(days);
+      countdownParts.hours.textContent = pad(hours);
+      countdownParts.minutes.textContent = pad(minutes);
+      countdownParts.seconds.textContent = pad(seconds);
+      lockCountdownParts.days.textContent = pad(days);
+      lockCountdownParts.hours.textContent = pad(hours);
+      lockCountdownParts.minutes.textContent = pad(minutes);
+      lockCountdownParts.seconds.textContent = pad(seconds);
+      birthdayStatus.textContent = "The final page unlocks when the countdown reaches zero.";
+    }
+
+    function startBirthdayMode() {
+      document.body.classList.add("is-birthday");
+      birthdayStatus.textContent = "Birthday mode is unlocked. The final surprise is open.";
+      surpriseButton.textContent = "Celebrate Now";
+      surprisePanel.classList.add("is-open");
+
+      if (!birthdayModeStarted) {
+        birthdayModeStarted = true;
+        burstConfetti(80);
+        window.setTimeout(() => burstConfetti(80), 700);
+      }
+    }
+
+    function burstConfetti(amount = 48) {
+      const layer = document.querySelector("#confettiLayer");
+      const colors = ["#f15f75", "#ff9f72", "#f7cb62", "#179b9f", "#d7f4e6"];
+
+      for (let i = 0; i < amount; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--drift", `${Math.random() * 240 - 120}px`);
+        piece.style.animationDelay = `${Math.random() * 240}ms`;
+        layer.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 1700);
+      }
+    }
+
+    function smoothSlideTo(target) {
+      const start = window.scrollY;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      const distance = targetTop - start;
+      const duration = Math.min(1100, Math.max(650, Math.abs(distance) * 0.75));
+      const startedAt = performance.now();
+
+      function easeOutCubic(value) {
+        return 1 - Math.pow(1 - value, 3);
+      }
+
+      function move(now) {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        window.scrollTo(0, start + distance * easeOutCubic(progress));
+
+        if (progress < 1) {
+          requestAnimationFrame(move);
+        }
+      }
+
+      requestAnimationFrame(move);
+    }
+
+    function setupNavigation() {
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = document.querySelector(link.getAttribute("href"));
+
+          if (!target || prefersReducedMotion) {
+            return;
+          }
+
+          event.preventDefault();
+          smoothSlideTo(target);
+        });
+      });
+    }
+
+    function setupRevealAnimations() {
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.18,
+        rootMargin: "0px 0px -8% 0px"
+      });
+
+      revealItems.forEach((item) => observer.observe(item));
+    }
+
+    function setupActiveDots() {
+      if (!("IntersectionObserver" in window)) {
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          const activeIndex = [...pages].indexOf(entry.target);
+          dots.forEach((dot, index) => {
+            dot.classList.toggle("is-active", index === activeIndex);
+          });
+        });
+      }, {
+        threshold: 0.58
+      });
+
+      pages.forEach((page) => observer.observe(page));
+    }
+
+    document.querySelector("#celebrateButton").addEventListener("click", () => burstConfetti(60));
+
+    document.querySelector("#letterButton").addEventListener("click", (event) => {
+      const box = document.querySelector("#letterBox");
+      const isOpen = box.classList.toggle("is-open");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+      event.currentTarget.textContent = isOpen ? "Close Her Letter" : "Open Her Letter";
+
+      if (isOpen) {
+        burstConfetti(42);
+      }
+    });
+
+    surpriseButton.addEventListener("click", () => {
+      surprisePanel.classList.toggle("is-open");
+      burstConfetti(document.body.classList.contains("is-birthday") ? 80 : 45);
+    });
+
+    setupPasswordGate();
+    setupNavigation();
+    setupRevealAnimations();
+    setupActiveDots();
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
